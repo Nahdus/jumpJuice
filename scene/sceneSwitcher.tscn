@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhlyf7kssly5h"]
+
+[ext_resource type="Script" uid="uid://col3vlqcdtndq" path="res://Script/scene_switcher.gd" id="1_qafaa"]
+[ext_resource type="AudioStream" uid="uid://ditdw83mpeb0h" path="res://asset/page-flip-99838.mp3" id="2_rjw6d"]
+
+[node name="SceneSwitcher" type="Node2D"]
+script = ExtResource("1_qafaa")
+
+[node name="Screen" type="Node" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = 100
+offset_right = 1208.0
+offset_bottom = 656.0
+color = Color(0, 0, 0, 1)
+
+[node name="pageTurn" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_rjw6d")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

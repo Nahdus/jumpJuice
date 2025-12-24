@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctf8glepggixr"]
+
+[ext_resource type="Texture2D" uid="uid://cuqyuuuqc548d" path="res://asset/background.png" id="1_odqei"]
+
+[node name="Particle" type="Sprite2D"]
+texture = ExtResource("1_odqei")
+region_enabled = true
+region_rect = Rect2(0, 0, 56, 56)

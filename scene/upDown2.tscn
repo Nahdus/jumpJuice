@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://dcxx0vdbmnb8p"]
+
+[ext_resource type="Texture2D" uid="uid://cuqyuuuqc548d" path="res://asset/background.png" id="1_ktgsb"]
+[ext_resource type="Script" uid="uid://crilcb8ak6mou" path="res://Script/character2.gd" id="2_ktgsb"]
+[ext_resource type="AudioStream" uid="uid://7pngolf1e7q2" path="res://asset/metal-hit-cartoon-7118.mp3" id="3_cvyly"]
+[ext_resource type="AudioStream" uid="uid://crc8q1kl2mx2n" path="res://asset/m-tyre-boing-3-84512.mp3" id="4_e4ma0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlo60"]
+size = Vector2(1584, 193)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcm7m"]
+size = Vector2(128, 128)
+
+[node name="UpDown2" type="Node2D"]
+
+[node name="floor" type="StaticBody2D" parent="."]
+position = Vector2(568, 552)
+
+[node name="floorSprite" type="Sprite2D" parent="floor"]
+modulate = Color(0.0650082, 0.217564, 0.250237, 1)
+texture = ExtResource("1_ktgsb")
+region_enabled = true
+region_rect = Rect2(0, 0, 1583.58, 194.235)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_jlo60")
+
+[node name="Character" type="CharacterBody2D" parent="."]
+position = Vector2(496, 392)
+script = ExtResource("2_ktgsb")
+
+[node name="characterSprite" type="Sprite2D" parent="Character"]
+modulate = Color(0.740547, 0, 0.167493, 1)
+texture = ExtResource("1_ktgsb")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
+shape = SubResource("RectangleShape2D_tcm7m")
+
+[node name="landingAudio" type="AudioStreamPlayer2D" parent="Character"]
+stream = ExtResource("3_cvyly")
+
+[node name="takeoffSound" type="AudioStreamPlayer2D" parent="Character"]
+stream = ExtResource("4_e4ma0")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.5
+autostart = true
+
+[node name="Label" type="Label" parent="."]
+offset_top = 512.0
+offset_right = 445.0
+offset_bottom = 579.0
+theme_override_font_sizes/font_size = 48
+text = "Added some audio."
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 328)
+
+[connection signal="timeout" from="Timer" to="Character" method="_on_timer_timeout"]

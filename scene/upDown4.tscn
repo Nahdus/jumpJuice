@@ -1,0 +1,138 @@
+[gd_scene load_steps=12 format=3 uid="uid://586h38ytdemb"]
+
+[ext_resource type="Texture2D" uid="uid://cuqyuuuqc548d" path="res://asset/background.png" id="1_i80sl"]
+[ext_resource type="Script" uid="uid://drdudocn5jkk" path="res://Script/landing_dust.gd" id="2_2yu5y"]
+[ext_resource type="Script" uid="uid://c8vcnwecwls2u" path="res://Script/character4.gd" id="3_2yu5y"]
+[ext_resource type="AudioStream" uid="uid://7pngolf1e7q2" path="res://asset/metal-hit-cartoon-7118.mp3" id="4_6sya2"]
+[ext_resource type="AudioStream" uid="uid://crc8q1kl2mx2n" path="res://asset/m-tyre-boing-3-84512.mp3" id="5_vgiiu"]
+[ext_resource type="Script" uid="uid://co0t2q6y3i5a4" path="res://Script/camera_Shake.gd" id="6_2yu5y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlo60"]
+size = Vector2(1584, 193)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7hn4d"]
+particle_flag_disable_z = true
+direction = Vector3(-1, -0.5, 0)
+spread = 2.528
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 250, 0)
+scale_min = 10.0
+scale_max = 15.0
+scale_over_velocity_min = 51.72
+scale_over_velocity_max = 51.72
+color = Color(0.152941, 0.403922, 0.462745, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ixrkg"]
+particle_flag_disable_z = true
+direction = Vector3(1, -0.5, 0)
+spread = 2.528
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 250, 0)
+scale_min = 10.0
+scale_max = 15.0
+scale_over_velocity_min = 51.72
+scale_over_velocity_max = 51.72
+color = Color(0.152941, 0.403922, 0.462745, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcm7m"]
+size = Vector2(128, 128)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vsl22"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(64, 1, 1)
+gravity = Vector3(0, 98, 0)
+scale_min = 5.0
+scale_max = 10.0
+color = Color(0.154554, 0.4045, 0.46393, 1)
+
+[node name="UpDown2" type="Node2D"]
+
+[node name="floor" type="StaticBody2D" parent="."]
+position = Vector2(568, 552)
+
+[node name="floorSprite" type="Sprite2D" parent="floor"]
+modulate = Color(0.0650082, 0.217564, 0.250237, 1)
+texture = ExtResource("1_i80sl")
+region_enabled = true
+region_rect = Rect2(0, 0, 1583.58, 194.235)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_jlo60")
+
+[node name="landingDust" type="Node2D" parent="floor"]
+position = Vector2(-72, -96)
+script = ExtResource("2_2yu5y")
+
+[node name="landingParticleleft" type="GPUParticles2D" parent="floor/landingDust"]
+position = Vector2(-64, 0)
+emitting = false
+amount = 3
+lifetime = 0.3
+one_shot = true
+visibility_rect = Rect2(-150, -100, 200, 200)
+process_material = SubResource("ParticleProcessMaterial_7hn4d")
+
+[node name="landingParticleright" type="GPUParticles2D" parent="floor/landingDust"]
+position = Vector2(64, 0)
+emitting = false
+amount = 3
+lifetime = 0.3
+one_shot = true
+visibility_rect = Rect2(-150, -100, 200, 200)
+process_material = SubResource("ParticleProcessMaterial_ixrkg")
+
+[node name="Character" type="CharacterBody2D" parent="."]
+position = Vector2(496, 392)
+script = ExtResource("3_2yu5y")
+
+[node name="characterSprite" type="Sprite2D" parent="Character"]
+modulate = Color(0.740547, 0, 0.167493, 1)
+texture = ExtResource("1_i80sl")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
+shape = SubResource("RectangleShape2D_tcm7m")
+
+[node name="landingAudio" type="AudioStreamPlayer2D" parent="Character"]
+stream = ExtResource("4_6sya2")
+
+[node name="takeoffSound" type="AudioStreamPlayer2D" parent="Character"]
+stream = ExtResource("5_vgiiu")
+
+[node name="takeoffParticle" type="GPUParticles2D" parent="Character"]
+top_level = true
+visibility_layer = 1023
+position = Vector2(496, 456)
+emitting = false
+amount = 5
+lifetime = 0.5
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_vsl22")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.5
+autostart = true
+
+[node name="Label" type="Label" parent="."]
+offset_top = 512.0
+offset_right = 751.0
+offset_bottom = 579.0
+theme_override_font_sizes/font_size = 48
+text = "Now adding some camera shake"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(568, 56)
+texture = ExtResource("1_i80sl")
+
+[node name="CameraShake" type="Camera2D" parent="."]
+position = Vector2(568, 320)
+script = ExtResource("6_2yu5y")
+
+[connection signal="timeout" from="Timer" to="Character" method="_on_timer_timeout"]

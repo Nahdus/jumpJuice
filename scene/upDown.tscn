@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://dfsudis0uc353"]
+
+[ext_resource type="Texture2D" uid="uid://cuqyuuuqc548d" path="res://asset/background.png" id="1_tcm7m"]
+[ext_resource type="Script" uid="uid://dmls2ji4mreer" path="res://Script/character1.gd" id="2_jlo60"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlo60"]
+size = Vector2(1584, 193)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcm7m"]
+size = Vector2(128, 128)
+
+[node name="UpDown" type="Node2D"]
+
+[node name="floor" type="StaticBody2D" parent="."]
+position = Vector2(568, 552)
+
+[node name="floorSprite" type="Sprite2D" parent="floor"]
+modulate = Color(0.0650082, 0.217564, 0.250237, 1)
+texture = ExtResource("1_tcm7m")
+region_enabled = true
+region_rect = Rect2(0, 0, 1583.58, 194.235)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_jlo60")
+
+[node name="Character" type="CharacterBody2D" parent="."]
+position = Vector2(496, 392)
+script = ExtResource("2_jlo60")
+jump_height = 250.0
+air_time = 1.0
+
+[node name="characterSprite" type="Sprite2D" parent="Character"]
+modulate = Color(0.740547, 0, 0.167493, 1)
+texture = ExtResource("1_tcm7m")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Character"]
+shape = SubResource("RectangleShape2D_tcm7m")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.5
+autostart = true
+
+[node name="Label" type="Label" parent="."]
+offset_top = 512.0
+offset_right = 607.0
+offset_bottom = 579.0
+theme_override_font_sizes/font_size = 48
+text = "Plain boring up and down."
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 320)
+
+[connection signal="timeout" from="Timer" to="Character" method="_on_timer_timeout"]
